@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SA Abortion Pills Delivery</title>
+
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="SA Pills">
+    <meta name="theme-color" content="#e41e26">
+    
+    <link rel="apple-touch-icon" href="https://i.ibb.co/5Hk2xDP/FB-IMG-1649676834315.jpg">
+    
+    <link rel="manifest" href="data:application/manifest+json,{%22name%22:%22SA%20Abortion%20Pills%20Delivery%22,%22short_name%22:%22SA%20Pills%22,%22start_url%22:%22.%22,%22display%22:%22standalone%22,%22background_color%22:%22#ffffff%22,%22theme_color%22:%22#e41e26%22,%22icons%22:[{%22src%22:%22https://i.ibb.co/5Hk2xDP/FB-IMG-1649676834315.jpg%22,%22sizes%22:%22192x192%22,%22type%22:%22image/jpg%22}]}">
+
+    <style>
+        :root { --primary: #e41e26; --blue: #00529B; --green: #25D366; --dark: #222; }
+        body { font-family: sans-serif; margin: 0; background: #f4f4f4; padding-bottom: 320px; -webkit-tap-highlight-color: transparent; }
+        
+        #age-gate, #role-selection {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.98); color: white; display: flex;
+            flex-direction: column; justify-content: center; align-items: center;
+            z-index: 9999; text-align: center; padding: 20px; box-sizing: border-box;
+        }
+        #role-selection { background: #fff; color: #333; display: none; }
+
+        .gate-btn { width: 100%; max-width: 280px; padding: 18px; margin: 10px; border-radius: 12px; border: none; font-weight: bold; font-size: 1.1rem; cursor: pointer; transition: 0.3s; }
+        .role-card { background: #f8f8f8; border: 2px solid #eee; color: var(--dark); margin: 10px; width: 100%; max-width: 300px; padding: 20px; border-radius: 15px; cursor: pointer; }
+        .role-card:hover { border-color: var(--primary); background: #fff5f5; }
+
+        header { background: var(--primary); color: white; padding: 15px; text-align: center; padding-top: 30px; }
+        .nav-tabs { display: flex; background: white; border-bottom: 2px solid #ddd; position: sticky; top: 0; z-index: 100; }
+        .tab { flex: 1; padding: 15px; text-align: center; cursor: pointer; font-weight: bold; }
+        .active-tab { border-bottom: 4px solid var(--primary); color: var(--primary); background: #fff5f5; }
+
+        .container { padding: 15px; }
+        .card { background: white; border-radius: 12px; overflow: hidden; margin-bottom: 20px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); padding-bottom:10px; }
+        .card img { width: 100%; height: 200px; object-fit: cover; }
+        .card-content { padding: 15px; }
+        
+        input, select, button { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #ccc; border-radius: 8px; box-sizing: border-box; font-size: 16px; }
+        .add-btn { background: var(--primary); color: white; border: none; font-weight: bold; }
+        .whatsapp-btn { background: var(--green); color: white; border: none; font-weight: bold; padding: 15px; font-size: 1.1rem; }
+        .app-btn { background: var(--blue); color: white; border: none; font-weight: bold; padding: 15px; font-size: 1.1rem; margin-top: 10px; }
+
+        .tracking-bar { background: #eee; height: 10px; border-radius: 5px; margin: 20px 0; overflow: hidden; }
+        .tracking-progress { background: var(--green); height: 100%; width: 5%; transition: width 1s; }
+
+        .modal { display: none; position: fixed; z-index: 10000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.6); }
+        .modal-content { background-color: white; margin: 15% auto; padding: 20px; border-radius: 15px; width: 85%; text-align: center; max-height: 80vh; overflow-y: auto; }
+        .modal-btn { background: var(--primary); color: white; padding: 12px; border: none; border-radius: 8px; margin: 5px; font-weight: bold; width: 100%; }
+
+        #admin-page, #driver-page { display: none; }
+        .driver-card { background: #fff; padding: 15px; margin-top: 12px; border-radius: 10px; border: 1px solid #eee; box-shadow: 0 2px 5px rgba(0,0,0,0.05); border-left: 8px solid var(--blue); }
+        .status-badge { display: inline-block; padding: 4px 8px; border-radius: 4px; font-size: 10px; font-weight: bold; color: white; text-transform: uppercase; margin-top: 5px; }
+        
+        .order-card { background: #fffbe6; padding: 15px; margin-bottom: 15px; border: 2px solid #ffd54f; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .delivery-card { background: #e3f2fd; padding: 15px; margin-bottom: 15px; border: 2px solid #2196f3; border-radius: 8px; }
+        .del-btn { background: #fee; color: #c00; border: 1px solid #fcc; font-size: 11px; padding: 5px; margin-top: 10px; cursor: pointer; border-radius: 4px; width: auto; display: inline-block; }
+        
+        @keyframes pulse-border {
+            0% { box-shadow: 0 0 0 0px rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0px rgba(37, 211, 102, 0); }
+        }
+        .new-task-highlight { animation: pulse-border 2s infinite; border: 3px solid var(--green) !important; }
+
+        .float-chat {
+            position: fixed; bottom: 180px; right: 20px; background: var(--green);
+            color: white; width: 60px; height: 60px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3); z-index: 1000; text-decoration: none;
+            font-size: 30px; font-weight: bold;
+        }
+
+        .cart-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #eee; font-size: 14px; }
+        .cart-del { color: var(--primary); border: none; background: none; width: auto; padding: 0; margin: 0; font-size: 12px; cursor: pointer; font-weight: bold; }
+        .order-summary-box { background: #fffde7; padding: 10px; border-radius: 8px; border: 1px solid #ffd54f; margin: 10px 0; font-size: 0.9rem; }
+        
+        .assign-area { background: #f0f0f0; padding: 10px; border-radius: 5px; margin-top: 10px; }
+        
+        #install-banner {
+            display: none; position: fixed; bottom: 20px; left: 10px; right: 10px;
+            background: white; padding: 15px; border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3); z-index: 10001;
+            border-top: 4px solid var(--primary);
+        }
+        .forgot-link { font-size: 14px; color: var(--blue); text-decoration: underline; cursor: pointer; display: block; margin-top: 10px; }
+
+        /* PROFESSIONAL NOTIFICATION UI */
+        #verifyNotify {
+            display: none; position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+            width: 90%; max-width: 350px; background: white; border-left: 8px solid var(--green);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2); border-radius: 10px; z-index: 20000;
+            padding: 15px; animation: slideDown 0.4s ease-out;
+        }
+        @keyframes slideDown { from { top: -100px; opacity: 0; } to { top: 20px; opacity: 1; } }
+        .verify-pin-box { background: #f0f0f0; font-size: 24px; font-weight: bold; text-align: center; padding: 10px; margin: 10px 0; border-radius: 8px; border: 1px dashed #999; letter-spacing: 4px; color: var(--blue); position: relative; }
+        .copy-tag { position: absolute; right: 5px; top: 2px; font-size: 10px; color: var(--green); font-weight: normal; }
+    </style>
+</head>
+<body onload="checkAutoLogin()">
+
+<div id="verifyNotify">
+    <div style="display:flex; align-items:center; gap:12px;">
+        <div id="notifyIcon" style="background:var(--green); color:white; width:35px; height:35px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:bold;">!</div>
+        <div style="flex:1;">
+            <strong id="notifyHeader">Verification Required</strong><br>
+            <small id="notifySub" style="color:#666;">Enter phone to receive support PIN.</small>
+        </div>
+        <button onclick="closeVerifyNotify()" style="border:none; background:none; font-size:20px; color:#999; cursor:pointer;">×</button>
+    </div>
+    <div id="forgotPinInputArea" style="margin-top:10px;">
+        <input type="tel" id="forgotPhoneInput" placeholder="Enter Registered Phone Number">
+        <button onclick="sendForgotVerification()" style="background:var(--blue); color:white; border:none; padding:10px; width:100%; border-radius:8px; font-weight:bold;">GET PIN VIA SUPPORT</button>
+    </div>
+    <div class="verify-pin-box" id="pinOutput" style="display:none;" onclick="copyPin()">
+        0000
+        <span class="copy-tag">TAP TO COPY</span>
+    </div>
+    <button id="notifyActionBtn" onclick="closeVerifyNotify()" style="display:none; background:var(--green); color:white; border:none; padding:10px; width:100%; border-radius:8px; font-weight:bold; margin-top:5px;">ENTER PIN NOW</button>
+</div>
+
+<div id="install-banner">
+    <div style="display:flex; align-items:center; gap:10px;">
+        <img src="https://i.ibb.co/5Hk2xDP/FB-IMG-1649676834315.jpg" width="50" style="border-radius:8px;">
+        <div>
+            <strong>Install App</strong><br>
+            <small>Add to your home screen for fast access.</small>
+        </div>
+    </div>
+    <button class="add-btn" id="install-btn" style="margin-top:10px;">INSTALL NOW</button>
+</div>
+
+<div id="age-gate">
+    <h1 style="color:var(--primary);">STOP</h1>
+    <h2>AGE VERIFICATION</h2>
+    <p>This service is strictly for people aged 18 and older.</p>
+    <button class="gate-btn" style="background:var(--green); color:white;" onclick="verifyAge()">YES, I AM 18+</button>
+    <button class="gate-btn" style="background:var(--primary); color:white;" onclick="exitSite()">NO, EXIT</button>
+</div>
+
+<div id="role-selection">
+    <h2 style="color:var(--primary); margin-bottom:5px;">SA Delivery Portal</h2>
+    <p style="margin-bottom:25px;">Please select your role to continue</p>
+    
+    <div class="role-card" onclick="selectRole('customer')">
+        <h3 style="margin:0; color:var(--primary);">🛍️ Customer</h3>
+        <small>Order pills & track delivery</small>
+    </div>
+
+    <div class="role-card" onclick="selectRole('driver')">
+        <h3 style="margin:0; color:var(--blue);">🚚 Driver</h3>
+        <small>Login or Register as a Driver</small>
+    </div>
+
+    <div class="role-card" onclick="selectRole('admin')">
+        <h3 style="margin:0; color:var(--dark);">⚙️ Admin / Staff</h3>
+        <small>Management & Dispatch</small>
+    </div>
+</div>
+
+<header>
+    <h1>SA Abortion Pills Delivery</h1>
+    <p>Fast Delivery to Villages & Cities</p>
+</header>
+
+<a href="https://wa.me/27632010938?text=Hi, I need help with my order." class="float-chat" target="_blank">💬</a>
+
+<div class="nav-tabs">
+    <div class="tab active-tab" id="tab-shop-btn" onclick="showPage('shop')">Menu</div>
+    <div class="tab" id="tab-check-btn" onclick="showPage('checkout')">My Cart</div>
+    <div class="tab" id="tab-track-btn" style="display:none;" onclick="showPage('tracking')">Track Order</div>
+    <div class="tab" onclick="resetRoleSelection()">Switch Role</div>
+</div>
+
+<div id="shop-page" class="container">
+    <div class="card"><img src="https://i.ibb.co/5Hk2xDP/FB-IMG-1649676834315.jpg"><div class="card-content"><h3>1 Week - 4 Weeks Pills</h3><div style="color:var(--blue); font-weight:bold; font-size:1.2rem;">R 650.00</div><button class="add-btn" onclick="addToCart('1-4 Weeks Pills', 650)">Add to Order</button></div></div>
+    <div class="card"><img src="https://i.ibb.co/5Hk2xDP/FB-IMG-1649676834315.jpg"><div class="card-content"><h3>2 Months Pills</h3><div style="color:var(--blue); font-weight:bold; font-size:1.2rem;">R 750.00</div><button class="add-btn" onclick="addToCart('2 Months Pills', 750)">Add to Order</button></div></div>
+    <div class="card"><img src="https://i.ibb.co/5Hk2xDP/FB-IMG-1649676834315.jpg"><div class="card-content"><h3>3 Months Pills</h3><div style="color:var(--blue); font-weight:bold; font-size:1.2rem;">R 950.00</div><button class="add-btn" onclick="addToCart('3 Months Pills', 950)">Add to Order</button></div></div>
+    <div class="card"><img src="https://i.ibb.co/5Hk2xDP/FB-IMG-1649676834315.jpg"><div class="card-content"><h3>4 Months Pills</h3><div style="color:var(--blue); font-weight:bold; font-size:1.2rem;">R 1200.00</div><button class="add-btn" onclick="addToCart('4 Months Pills', 1200)">Add to Order</button></div></div>
+</div>
+
+<div id="checkout-page" class="container" style="display:none;">
+    <div class="card" style="padding:15px;">
+        <h3 style="color:var(--primary); margin-top:0;">Your Selection</h3>
+        <div id="cart-list">Your cart is empty.</div>
+        <hr style="margin:15px 0; border:0; border-top:1px solid #eee;">
+        <h3 style="color:var(--primary);">Delivery Details</h3>
+        <select id="province" onchange="updateVillages('village')">
+            <option value="">-- Choose Province --</option>
+            <option value="Gauteng">Gauteng</option>
+            <option value="North West">North West</option>
+            <option value="Free State">Free State</option>
+            <option value="Western Cape">Western Cape</option>
+            <option value="KZN">KZN</option>
+        </select>
+        <select id="village"><option value="">-- Area --</option></select>
+        <input type="text" id="custName" placeholder="Your Full Name">
+        <input type="tel" id="custPhone" placeholder="Phone Number (WhatsApp)">
+        <input type="text" id="custAddress" placeholder="Full Delivery Address">
+        <select id="payMethod">
+            <option value="Cash on Delivery">Cash on Delivery</option>
+            <option value="Capitec Bank">Capitec Transfer (2033037351)</option>
+        </select>
+    </div>
+</div>
+
+<div id="tracking-page" class="container" style="display:none;">
+    <div id="tracking-content" class="card" style="padding:15px;">
+        <h3 style="color:var(--blue);">Live Order Status</h3>
+        <div id="order-items-summary" class="order-summary-box">Loading order details...</div>
+        <p id="status-text"><strong>Status:</strong> Processing Order...</p>
+        <div class="tracking-bar"><div id="progress-line" class="tracking-progress"></div></div>
+        
+        <div id="driver-info" style="margin-top:20px; padding:15px; border:2px solid var(--blue); border-radius:8px; display:none; background: #f0f7ff;">
+            <p><strong>🚚 Your Order is being delivered by:</strong></p>
+            <p style="font-size: 1.1rem; margin-bottom: 5px;"><strong id="assigned-driver-name">Searching...</strong></p>
+            <p><strong>📞 Contact:</strong> <a id="assigned-driver-phone-link" href="#" style="color:var(--blue); font-weight:bold;">---</a></p>
+            <p id="driver-received-msg" style="color:var(--green); font-weight:bold; font-size: 13px; display:none;">✅ Driver has acknowledged your order!</p>
+            <hr>
+            <button onclick="finishOrder()" style="background:var(--green); color:white; border:none; padding:15px; width:100%; border-radius:8px; font-weight:bold; cursor:pointer;">Order Delivered ✅</button>
+        </div>
+    </div>
+
+    <div id="order-complete-view" class="card" style="padding:30px; display:none; text-align:center;">
+        <h2 style="color:var(--green);">Order Completed! 🎉</h2>
+        <p>Thank you for using our service. Your order has been successfully delivered.</p>
+        <button onclick="returnToMenu()" style="background:var(--blue); color:white; border:none; padding:15px; width:100%; border-radius:8px; font-weight:bold; cursor:pointer;">Order Now / Return Home</button>
+    </div>
+</div>
+
+<div id="admin-page" class="container">
+    <button onclick="resetRoleSelection()" style="background:#444; color:white;">← Back to Selection</button>
+    <h2 style="color:var(--primary);">Admin Dashboard</h2>
+    
+    <h3 style="color:var(--primary);">1. New Customer Orders</h3>
+    <div id="live-orders-list">No new orders.</div>
+    <hr>
+    
+    <h3 style="color:var(--blue);">2. Active Deliveries (En Route)</h3>
+    <div id="active-deliveries-list" style="background:#fff; border-radius:10px; padding:10px; border:1px solid #ddd;">Looking for active deliveries...</div>
+    <hr>
+    
+    <h3 style="color:var(--dark);">3. Driver Management</h3>
+    <div style="background:#f0f7ff; padding:15px; border-radius:10px; border:1px solid #cce3ff;">
+        <input type="text" id="driverName" placeholder="Driver Name">
+        <input type="text" id="driverPhone" placeholder="WhatsApp Number">
+        <select id="adminProvince" onchange="updateVillages('adminVillage')">
+            <option value="">-- Province --</option>
+            <option value="Gauteng">Gauteng</option>
+            <option value="North West">North West</option>
+            <option value="Free State">Free State</option>
+            <option value="Western Cape">Western Cape</option>
+            <option value="KZN">KZN</option>
+        </select>
+        <select id="adminVillage"><option value="">-- Area --</option></select>
+        <button onclick="saveDriver()" style="background:var(--green); color:white; font-weight:bold;">Register Driver</button>
+    </div>
+    <div id="driver-list" style="margin-top: 20px;"></div>
+</div>
+
+<div id="driver-page" class="container">
+    <button onclick="driverLogout()" style="background:#444; color:white;">← Logout</button>
+    <h2 style="color:var(--blue);">Driver Portal</h2>
+    
+    <p>Welcome, <span id="portal-driver-name">Driver</span></p>
+
+    <div id="assigned-task-card" class="card" style="padding:15px; border-left: 10px solid var(--green); display:none;">
+        <h3 style="color:var(--green);">Active Task</h3>
+        <div id="task-details"></div>
+        
+        <button id="driver-acknowledge-btn" style="background:var(--primary); color:white; margin-bottom:10px;">📲 Send Message: "I received the order"</button>
+        
+        <button id="map-link-btn" style="background:var(--blue); color:white;">📍 Open in Google Maps</button>
+        <p style="font-size:12px; color:#666; margin-top:10px;">Contact Customer via WhatsApp:</p>
+        <button id="cust-whatsapp-btn" style="background:var(--green); color:white;">💬 Chat with Customer</button>
+    </div>
+
+    <div id="no-task-msg" style="text-align:center; padding:50px; color:#999;">
+        <h3>No active tasks.</h3>
+        <p>Refresh this page when you receive a notification.</p>
+    </div>
+</div>
+
+<div id="footer-controls" style="position: fixed; bottom: 0; width: 100%; background: white; padding: 15px; box-shadow: 0 -4px 10px rgba(0,0,0,0.1); box-sizing: border-box; z-index: 500; display: none;">
+    <div id="cart-total" style="font-weight: bold; margin-bottom: 10px; font-size: 1.1rem;">Total: R 0.00</div>
+    <button class="whatsapp-btn" style="width:100%;" onclick="sendOrder()">Confirm Order via WhatsApp</button>
+    <button class="app-btn" style="width:100%;" onclick="orderViaApp()">Order Now</button>
+</div>
+
+<div id="customModal" class="modal">
+    <div class="modal-content">
+        <h3 style="color:var(--primary);">Added!</h3>
+        <button class="modal-btn" onclick="showPage('checkout'); closeModal();">Go to My Cart</button>
+        <button class="modal-btn" style="background:#eee; color:#333;" onclick="closeModal()">Continue Shopping</button>
+    </div>
+</div>
+
+<div id="loginModal" class="modal">
+    <div class="modal-content">
+        <h3 id="loginTitle">Portal Login</h3>
+        <input type="tel" id="loginPhoneInput" placeholder="WhatsApp Phone Number">
+        <input type="password" id="adminPinInput" placeholder="Enter Login PIN">
+        <button class="modal-btn" onclick="checkAdminLogin()">Login Securely</button>
+        
+        <div id="customerRegArea" style="display:none; border-top: 1px solid #eee; padding-top: 10px; margin-top: 10px;">
+            <p>Don't have a PIN?</p>
+            <button class="modal-btn" style="background:var(--blue);" onclick="openRegisterModal()">Register for Account</button>
+        </div>
+        
+        <span class="forgot-link" onclick="forgotPin()">Forgot PIN / Password?</span>
+        <button class="modal-btn" style="background:#eee; color:#333;" onclick="closeLoginModal()">Cancel</button>
+    </div>
+</div>
+
+<div id="registerModal" class="modal">
+    <div class="modal-content">
+        <h3>Account Registration</h3>
+        <p style="font-size:12px; color:gray;">Enter your phone to receive a 4-digit PIN</p>
+        <input type="text" id="regDriverName" placeholder="Full Name">
+        <input type="tel" id="regDriverPhone" placeholder="WhatsApp Phone Number">
+        
+        <div id="pinConfirmArea" style="display:none;">
+            <hr>
+            <p style="color:var(--green); font-weight:bold;">PIN Sent to WhatsApp!</p>
+            <input type="password" id="receivedPin" placeholder="Enter PIN from WhatsApp">
+        </div>
+
+        <select id="regProvince" onchange="updateVillages('regVillage')">
+            <option value="">-- Province --</option>
+            <option value="Gauteng">Gauteng</option>
+            <option value="North West">North West</option>
+            <option value="Free State">Free State</option>
+            <option value="Western Cape">Western Cape</option>
+            <option value="KZN">KZN</option>
+        </select>
+        <select id="regVillage"><option value="">-- Area --</option></select>
+        
+        <button id="requestPinBtn" class="modal-btn" style="background:var(--blue);" onclick="requestRegistrationPin()">1. Request PIN via WhatsApp</button>
+        <button id="finalRegBtn" class="modal-btn" style="background:var(--green); display:none;" onclick="registerWithPin()">2. Confirm & Register</button>
+        <button class="modal-btn" style="background:#eee; color:#333;" onclick="closeRegisterModal()">Cancel</button>
+    </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+
+<script>
+    let notificationSound = new Audio('https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3');
+    let soundEnabled = false;
+
+    document.addEventListener('click', () => {
+        if(!soundEnabled) {
+            notificationSound.play().then(() => {
+                notificationSound.pause();
+                soundEnabled = true;
+            }).catch(e => console.log("Sound ready..."));
+        }
+    }, { once: true });
+
+    function triggerAlert() {
+        if (soundEnabled) {
+            notificationSound.currentTime = 0;
+            notificationSound.play();
+        }
+        if ("vibrate" in navigator) {
+            navigator.vibrate([300, 100, 300, 100, 300]);
+        }
+    }
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBbmHfC_SvrT4YPkxeaIxF1X-E0JQ_Gl1U",
+      authDomain: "sa-abortion-pills.firebaseapp.com",
+      databaseURL: "https://sa-abortion-pills-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "sa-abortion-pills",
+      storageBucket: "sa-abortion-pills.firebasedatabase.app",
+      messagingSenderId: "1026604792208",
+      appId: "1:1026604792208:web:3d1a993e25e0b6c25d9b15"
+    };
+
+    if (!firebase.apps.length) { firebase.initializeApp(firebaseConfig); }
+    const database = firebase.database();
+
+    let cart = [];
+    let allDrivers = [];
+    let loggedInDriverPhone = null;
+    let currentRoleType = 'customer';
+    let generatedPin = "";
+
+    function checkAutoLogin() {
+        if (sessionStorage.getItem('ageVerified') === 'true') {
+            document.getElementById('age-gate').style.display = 'none';
+            document.getElementById('role-selection').style.display = 'flex';
+        }
+
+        const savedPhone = localStorage.getItem('driverLoggedInPhone');
+        const savedRole = localStorage.getItem('userRole');
+        if(savedPhone && savedRole) {
+            loggedInDriverPhone = savedPhone;
+            currentRoleType = savedRole;
+            document.getElementById('age-gate').style.display = 'none';
+            document.getElementById('role-selection').style.display = 'none';
+            if(currentRoleType === 'driver') showPage('driver');
+            else if(currentRoleType === 'admin') showPage('admin');
+            else showPage('shop');
+        }
+    }
+
+    function verifyAge() { 
+        sessionStorage.setItem('ageVerified', 'true');
+        document.getElementById('age-gate').style.display = 'none'; 
+        document.getElementById('role-selection').style.display = 'flex';
+    }
+
+    function selectRole(role) {
+        currentRoleType = role;
+        document.getElementById('role-selection').style.display = 'none';
+        if(role === 'customer') {
+            document.getElementById('loginTitle').innerText = "Customer Login";
+            document.getElementById('customerRegArea').style.display = "block";
+            openLoginModal();
+        } else if(role === 'driver') {
+            document.getElementById('loginTitle').innerText = "Driver Login";
+            document.getElementById('customerRegArea').style.display = "block";
+            openLoginModal();
+        } else if(role === 'admin') {
+            document.getElementById('loginTitle').innerText = "Admin Portal Login";
+            document.getElementById('customerRegArea').style.display = "none";
+            openLoginModal();
+        }
+    }
+
+    function resetRoleSelection() {
+        const pages = ['shop-page', 'checkout-page', 'admin-page', 'tracking-page', 'driver-page', 'footer-controls'];
+        pages.forEach(p => document.getElementById(p).style.display = 'none');
+        document.getElementById('role-selection').style.display = 'flex';
+        localStorage.removeItem('driverLoggedInPhone');
+        localStorage.removeItem('userRole');
+    }
+
+    function exitSite() { window.location.href = "https://google.com"; }
+
+    function driverLogout() {
+        localStorage.removeItem('driverLoggedInPhone');
+        localStorage.removeItem('userRole');
+        loggedInDriverPhone = null;
+        resetRoleSelection();
+    }
+
+    function showPage(page) {
+        document.getElementById('shop-page').style.display = page === 'shop' ? 'block' : 'none';
+        document.getElementById('checkout-page').style.display = page === 'checkout' ? 'block' : 'none';
+        document.getElementById('admin-page').style.display = page === 'admin' ? 'block' : 'none';
+        document.getElementById('tracking-page').style.display = page === 'tracking' ? 'block' : 'none';
+        document.getElementById('driver-page').style.display = page === 'driver' ? 'block' : 'none';
+        document.getElementById('footer-controls').style.display = (page === 'shop' || page === 'checkout') ? 'block' : 'none';
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active-tab'));
+        if(page === 'shop') document.getElementById('tab-shop-btn').classList.add('active-tab');
+        if(page === 'checkout') { document.getElementById('tab-check-btn').classList.add('active-tab'); updateCartUI(); }
+        if(page === 'tracking') { document.getElementById('tab-track-btn').classList.add('active-tab'); updateTrackingUI(); }
+        if(page === 'admin') { fetchDrivers(); fetchLiveOrders(); }
+        if(page === 'driver') { loadDriverPortal(); }
+    }
+
+    function addToCart(n, p) { cart.push({name: n, price: p}); updateTotal(); document.getElementById('customModal').style.display = "block"; }
+    function removeFromCart(index) { cart.splice(index, 1); updateTotal(); updateCartUI(); }
+    function updateTotal() { const total = cart.reduce((s, i) => s + i.price, 0); document.getElementById('cart-total').innerText = `Total Order: R ${total.toFixed(2)}`; }
+    
+    function updateCartUI() {
+        const list = document.getElementById('cart-list');
+        if(cart.length === 0) { list.innerHTML = "Your cart is empty."; return; }
+        let html = "";
+        cart.forEach((item, index) => { html += `<div class="cart-row"><span>${item.name} (R${item.price})</span><button class="cart-del" onclick="removeFromCart(${index})">REMOVE</button></div>`; });
+        list.innerHTML = html;
+    }
+
+    function closeModal() { document.getElementById('customModal').style.display = "none"; }
+    function openLoginModal() { document.getElementById('loginModal').style.display = "block"; }
+    
+    function closeLoginModal() { 
+        document.getElementById('loginModal').style.display = "none"; 
+        const isUserOnPage = document.getElementById('shop-page').style.display === 'block' || 
+                            document.getElementById('admin-page').style.display === 'block' || 
+                            document.getElementById('driver-page').style.display === 'block';
+        
+        if(!isUserOnPage) {
+            document.getElementById('role-selection').style.display = 'flex';
+        }
+    }
+    
+    function openRegisterModal() { document.getElementById('loginModal').style.display = "none"; document.getElementById('registerModal').style.display = "block"; }
+    function closeRegisterModal() { document.getElementById('registerModal').style.display = "none"; document.getElementById('role-selection').style.display = 'flex'; }
+    
+    // NOTIFICATION FUNCTIONS
+    function closeVerifyNotify() { 
+        document.getElementById('verifyNotify').style.display = "none"; 
+        // Reset Notify State
+        document.getElementById('forgotPinInputArea').style.display = "block";
+        document.getElementById('pinOutput').style.display = "none";
+        document.getElementById('notifyActionBtn').style.display = "none";
+    }
+
+    function copyPin() {
+        const pin = document.getElementById('pinOutput').innerText.replace('TAP TO COPY', '').trim();
+        navigator.clipboard.writeText(pin);
+        alert("PIN Copied!");
+    }
+
+    function forgotPin() {
+        closeLoginModal();
+        document.getElementById('notifyHeader').innerText = "Forgot PIN Recovery";
+        document.getElementById('notifySub').innerText = "Verify ownership via system support.";
+        document.getElementById('forgotPinInputArea').style.display = "block";
+        document.getElementById('verifyNotify').style.display = "block";
+        triggerAlert();
+    }
+
+    function sendForgotVerification() {
+        const phone = document.getElementById('forgotPhoneInput').value;
+        if(!phone) return alert("Enter your phone number.");
+
+        const dbPath = (currentRoleType === 'driver') ? 'drivers/' : 'users/';
+        database.ref(dbPath + phone).once('value', (snap) => {
+            if(snap.exists()) {
+                const userPin = snap.val().pin;
+                document.getElementById('notifyHeader').innerText = "System SMS/WhatsApp";
+                document.getElementById('notifySub').innerText = "Verification Code found for this owner.";
+                document.getElementById('forgotPinInputArea').style.display = "none";
+                document.getElementById('pinOutput').innerHTML = userPin + '<span class="copy-tag">TAP TO COPY</span>';
+                document.getElementById('pinOutput').style.display = "block";
+                document.getElementById('notifyActionBtn').style.display = "block";
+                document.getElementById('notifyActionBtn').innerText = "BACK TO LOGIN";
+                document.getElementById('notifyActionBtn').onclick = () => { closeVerifyNotify(); openLoginModal(); };
+                triggerAlert();
+            } else {
+                alert("This number is not registered in our system.");
+            }
+        });
+    }
+
+    function requestRegistrationPin() {
+        const phone = document.getElementById('regDriverPhone').value;
+        if(!phone) return alert("Enter Phone Number first");
+
+        const dbPath = (currentRoleType === 'driver') ? 'drivers/' : 'users/';
+        database.ref(dbPath + phone).once('value', (snapshot) => {
+            if (snapshot.exists()) {
+                document.getElementById('notifyHeader').innerText = "Account Exists";
+                document.getElementById('notifySub').innerText = "You have already registered with this number. Please login.";
+                document.getElementById('forgotPinInputArea').style.display = "none";
+                document.getElementById('notifyActionBtn').style.display = "block";
+                document.getElementById('notifyActionBtn').innerText = "GO TO LOGIN";
+                document.getElementById('notifyActionBtn').onclick = () => { closeVerifyNotify(); openLoginModal(); };
+                document.getElementById('pinOutput').innerHTML = "EXISTING USER";
+                document.getElementById('pinOutput').style.display = "block";
+                document.getElementById('notifyIcon').style.background = "var(--primary)";
+                document.getElementById('verifyNotify').style.display = "block";
+                triggerAlert();
+            } else {
+                generatedPin = Math.floor(1000 + Math.random() * 9000).toString();
+                document.getElementById('notifyHeader').innerText = "WhatsApp Verification";
+                document.getElementById('notifySub').innerText = "PIN sent to your WhatsApp successfully.";
+                document.getElementById('forgotPinInputArea').style.display = "none";
+                document.getElementById('notifyActionBtn').style.display = "block";
+                document.getElementById('notifyActionBtn').innerText = "ENTER PIN NOW";
+                document.getElementById('pinOutput').innerHTML = generatedPin + '<span class="copy-tag">TAP TO COPY</span>';
+                document.getElementById('pinOutput').style.display = "block";
+                document.getElementById('notifyIcon').style.background = "var(--green)";
+                document.getElementById('verifyNotify').style.display = "block";
+
+                document.getElementById('pinConfirmArea').style.display = "block";
+                document.getElementById('requestPinBtn').style.display = "none";
+                document.getElementById('finalRegBtn').style.display = "block";
+                triggerAlert();
+            }
+        });
+    }
+
+    function registerWithPin() {
+        const name = document.getElementById('regDriverName').value;
+        const phone = document.getElementById('regDriverPhone').value;
+        const enteredPin = document.getElementById('receivedPin').value;
+        const area = document.getElementById('regVillage').value;
+        
+        if(enteredPin !== generatedPin) {
+             document.getElementById('notifyHeader').innerText = "Verification Failed";
+             document.getElementById('notifySub').innerText = "The PIN you entered is incorrect. Try again.";
+             document.getElementById('forgotPinInputArea').style.display = "none";
+             document.getElementById('verifyNotify').style.display = "block";
+             return;
+        }
+
+        if(name && phone && area) {
+            const path = (currentRoleType === 'driver') ? 'drivers/' : 'users/';
+            database.ref(path + phone).set({ name, phone, village: area, pin: enteredPin, currentStatus: 'available' }).then(() => {
+                document.getElementById('notifyHeader').innerText = "Account Created!";
+                document.getElementById('notifySub').innerText = "Your account is active. Please login.";
+                document.getElementById('notifyActionBtn').innerText = "GO TO LOGIN";
+                document.getElementById('notifyActionBtn').onclick = () => { closeVerifyNotify(); openLoginModal(); };
+                document.getElementById('verifyNotify').style.display = "block";
+                document.getElementById('registerModal').style.display = "none";
+            });
+        }
+    }
+
+    function checkAdminLogin() {
+        const phone = document.getElementById('loginPhoneInput').value;
+        const pin = document.getElementById('adminPinInput').value;
+        if(currentRoleType === 'admin') {
+            if((pin === "0774" || pin === "0000")) { 
+                localStorage.setItem('driverLoggedInPhone', 'admin');
+                localStorage.setItem('userRole', 'admin');
+                document.getElementById('loginModal').style.display = "none";
+                showPage('admin'); 
+            }
+            else { alert("Incorrect Admin PIN"); }
+            return;
+        }
+        const dbPath = (currentRoleType === 'driver') ? 'drivers/' : 'users/';
+        database.ref(dbPath + phone).once('value', (snap) => {
+            if(snap.exists() && snap.val().pin === pin) {
+                loggedInDriverPhone = phone;
+                localStorage.setItem('driverLoggedInPhone', phone);
+                localStorage.setItem('userRole', currentRoleType);
+                document.getElementById('loginModal').style.display = "none";
+                if(currentRoleType === 'driver') showPage('driver');
+                else showPage('shop');
+            } else {
+                alert("Invalid Phone or PIN.");
+            }
+        });
+    }
+
+    function updateVillages(targetId) {
+        let provinceId = 'province';
+        if(targetId === 'adminVillage') provinceId = 'adminProvince';
+        if(targetId === 'regVillage') provinceId = 'regProvince';
+        const province = document.getElementById(provinceId).value;
+        const select = document.getElementById(targetId);
+        select.innerHTML = '<option value="">-- Area --</option>';
+        let areas = [];
+        if (province === "Gauteng") { areas = ["Alexandra", "Diepsloot", "Ennerdale", "Johannesburg", "Lenasia (Lenz)", "Midrand", "Modderfontein", "Orange Farm", "Randburg", "Roodepoort", "Sandton", "Soweto", "Alberton", "Bapsfontein", "Bedfordview", "Benoni", "Boksburg", "Brakpan", "Clayville", "Daveyton", "Devon", "Duduza", "Dunnottar", "Edenvale", "Germiston", "Isando", "Katlehong", "Kempton Park", "KwaThema", "Nigel", "Reiger Park", "Springs", "Tembisa", "Thokoza", "Tsakane", "Vosloorus", "Wattville", "Atteridgeville", "Bronberg", "Bronkhorstspruit", "Centurion", "Cullinan", "Ekangala", "Ga-Rankuwa", "Hammanskraal", "Irene", "Mabopane", "Mamelodi", "Pretoria", "Rayton", "Refilwe", "Soshanguve", "Winterveld", "Zithobeni"];
+        } else if (province === "North West") { areas = ["Bloemhof", "Brits", "Christiana", "Coligny", "Delareyville", "Ganyesa", "Groot Marico", "Hartbeespoort", "Jan Kempdorp", "Klerksdorp", "Koster", "Lichtenburg", "Mahikeng", "Mogwase", "Mooinooi", "Orkney", "Ottosdal", "Potchefstroom", "Reivilo", "Rustenburg", "Sannieshof", "Schweizer-Reneke", "Stella", "Stilfontein", "Swartruggens", "Taung", "Ventersdorp", "Vryburg", "Wolmaransstad", "Zeerust"];
+        } else if (province === "Free State") { areas = ["Bloemfontein", "Heidedal", "Langenhovenpark", "Welkom", "Kroonstad", "Bethlehem", "Phuthaditjhaba", "Sasolburg", "Parys", "Winburg", "Jagersfontein", "Virginia"];
+        } else if (province === "Western Cape") { areas = ["Bellville", "Durbanville", "Parow", "Goodwood", "Brackenfell", "Kraaifontein", "Kuils River", "Rondebosch", "Claremont", "Newlands", "Constantia", "Wynberg", "Plumstead", "Kenilworth", "Simon’s Town", "Fish Hoek", "Muizenberg", "Noordhoek", "Kommetjie", "Scarborough", "Somerset West", "Strand", "Gordon’s Bay", "Camps Bay", "Hout Bay", "Sea Point", "Green Point", "Llandudno", "Milnerton", "Table View", "Bloubergstrand", "Melkbosstrand", "Atlantis", "Athlone", "Mitchells Plain", "Khayelitsha", "Gugulethu", "Langa", "Nyanga", "Delft"];
+        } else if (province === "KZN") { areas = ["Durban", "Amanzimtoti", "Chatsworth", "Hillcrest", "Kloof", "Pinetown", "Phoenix", "Umhlanga", "Umlazi", "Verulam", "Westville", "Tongaat", "Kingsburgh", "Port Shepstone", "Margate", "Scottburgh", "Harding", "Hibberdene", "Pennington", "Port Edward", "Southbroom", "Umzinto", "Shelly Beach", "KwaDukuza (Stanger)", "Ballito", "Mandeni", "Salt Rock", "Maphumulo", "Shakaskraal", "Pietermaritzburg", "Howick", "Hilton", "Richmond", "Mooi River", "Wartburg", "Dalton", "Ixopo", "Kokstad", "Underberg", "Himeville", "Bulwer", "Umzimkhulu", "Newcastle", "Dannhauser", "Charlestown", "Madadeni", "Ladysmith", "Estcourt", "Bergville", "Colenso", "Winterton", "Dundee", "Greytown", "Nquthu", "Pomeroy", "Glencoe", "Ulundi", "Vryheid", "Nongoma", "Pongola", "Paulpietersburg", "Richards Bay", "Empangeni", "Eshowe", "Melmoth", "Mtunzini", "Mkuze", "St Lucia", "Hluhluwe", "Mtubatuba", "Jozini"]; }
+        areas.sort().forEach(a => { let o = document.createElement('option'); o.value = a; o.innerText = a; select.appendChild(o); });
+    }
+
+    function saveDriver() {
+        const name = document.getElementById('driverName').value;
+        const phone = document.getElementById('driverPhone').value;
+        const area = document.getElementById('adminVillage').value;
+        if(name && phone && area) {
+            database.ref('drivers/' + phone).once('value', (snap) => {
+                if(snap.exists()){
+                    alert("This driver is already registered.");
+                } else {
+                    database.ref('drivers/' + phone).update({ name, phone, village: area, currentStatus: 'available' });
+                    document.getElementById('driverName').value = "";
+                    document.getElementById('driverPhone').value = "";
+                }
+            });
+        }
+    }
+
+    function fetchDrivers() {
+        database.ref('drivers').on('value', (snapshot) => {
+            allDrivers = [];
+            const listDiv = document.getElementById('driver-list');
+            listDiv.innerHTML = "<h4>Registered Drivers</h4>";
+            snapshot.forEach(child => {
+                const d = child.val();
+                allDrivers.push(d);
+                let statusColor = d.currentStatus === 'delivering' ? "var(--green)" : "var(--blue)";
+                let statusText = d.currentStatus === 'delivering' ? "Delivering" : "Available";
+                listDiv.innerHTML += `
+                <div class='driver-card' style='border-left: 8px solid ${statusColor};'>
+                    <strong>${d.name}</strong> (${d.phone})<br>
+                    <small>Area: ${d.village}</small><br>
+                    <span class="status-badge" style="background:${statusColor};">${statusText}</span>
+                    <button onclick="deleteDriver('${d.phone}')" class='del-btn' style="margin-left:10px;">Remove</button>
+                </div>`;
+            });
+        });
+    }
+
+    function deleteDriver(phone) { if(confirm("Remove driver?")) database.ref('drivers/' + phone).remove(); }
+
+    let lastOrderCount = 0;
+    function fetchLiveOrders() {
+        const orderDiv = document.getElementById('live-orders-list');
+        const activeDiv = document.getElementById('active-deliveries-list');
+        database.ref('orders').on('value', (snapshot) => {
+            orderDiv.innerHTML = ""; activeDiv.innerHTML = "";
+            let hasNew = false; let hasActive = false; let currentNewOrders = 0;
+            if(!snapshot.exists()) { lastOrderCount = 0; return; }
+            snapshot.forEach((child) => {
+                const o = child.val(); const orderId = child.key;
+                if(o.status === 'dispatched') {
+                    hasActive = true;
+                    let ack = o.driverReceived ? "<span style='color:green;'>[RECEIVED BY DRIVER]</span>" : "<span style='color:orange;'>[Waiting for Acknowledgment]</span>";
+                    activeDiv.innerHTML += `<div class="delivery-card"><strong>📦 Order ID: ${orderId.substring(orderId.length - 6)}</strong><br><strong>🚚 Driver: ${o.dName} (${o.dPhone})</strong><br>${ack}<hr><small>📍 Destination: ${o.area}</small><br><small>👤 Customer: ${o.customer}</small><br><button onclick="deleteOrder('${orderId}')" class="del-btn">Cancel/Delete Order</button></div>`;
+                } else if(o.status === 'pending') {
+                    hasNew = true; currentNewOrders++;
+                    let driverOptions = `<option value="">-- Select Near Driver --</option>`;
+                    allDrivers.forEach(dr => { driverOptions += `<option value="${dr.phone}">${dr.name} (${dr.village})</option>`; });
+                    let card = document.createElement('div');
+                    card.className = "order-card";
+                    card.innerHTML = `<div style="background:var(--primary); color:white; padding:5px; border-radius:4px; font-size:12px; margin-bottom:10px;">ORDER ID: ${orderId.substring(orderId.length - 6)}</div><strong>📍 Area: ${o.area}</strong><br><strong>👤 Customer:</strong> ${o.customer}<br><strong>📞 Phone:</strong> ${o.phone}<br><strong>🏠 Address:</strong> ${o.address}<br><strong>📦 Items:</strong> ${o.items}<br><strong>💰 Total:</strong> ${o.total}<br><div class="assign-area"><label>Assign to Driver:</label><select id="select-${orderId}">${driverOptions}</select><button onclick="dispatchSpecificOrder('${orderId}')" style="background:var(--blue); color:white; width:100%; padding:12px; margin-top:5px; font-weight:bold;">Order Sent to Driver Portal</button></div>`;
+                    orderDiv.appendChild(card);
+                }
+            });
+            if (currentNewOrders > lastOrderCount) { triggerAlert(); }
+            lastOrderCount = currentNewOrders;
+            if(!hasNew) orderDiv.innerHTML = "No new orders.";
+            if(!hasActive) activeDiv.innerHTML = "No orders currently being delivered.";
+        });
+    }
+
+    function deleteOrder(id) {
+        if(confirm("Are you sure?")) {
+            database.ref('orders/' + id).once('value', (snap) => {
+                const data = snap.val();
+                if(data.dPhone) database.ref('drivers/' + data.dPhone).update({currentStatus: 'available'});
+                database.ref('orders/' + id).remove();
+            });
+        }
+    }
+
+    function dispatchSpecificOrder(orderId) {
+        const driverPhone = document.getElementById('select-' + orderId).value;
+        if(!driverPhone) return;
+        const driver = allDrivers.find(d => d.phone === driverPhone);
+        database.ref('orders/' + orderId).update({ status: 'dispatched', dName: driver.name, dPhone: driver.phone, driverReceived: false });
+        database.ref('drivers/' + driverPhone).update({ currentStatus: 'delivering' });
+    }
+
+    let lastTaskID = null;
+    function loadDriverPortal() {
+        if(!loggedInDriverPhone) return;
+        database.ref('drivers/' + loggedInDriverPhone).on('value', snap => {
+            if(!snap.exists()) return;
+            const driver = snap.val();
+            document.getElementById('portal-driver-name').innerText = driver.name;
+            database.ref('orders').orderByChild('dPhone').equalTo(loggedInDriverPhone).on('value', snapOrders => {
+                const taskCard = document.getElementById('assigned-task-card');
+                const noTask = document.getElementById('no-task-msg');
+                const taskDetails = document.getElementById('task-details');
+                const ackBtn = document.getElementById('driver-acknowledge-btn');
+                let foundTask = false;
+                taskDetails.innerHTML = "";
+                if(snapOrders.exists()) {
+                    snapOrders.forEach(oSnap => {
+                        const o = oSnap.val();
+                        if(o.status === 'dispatched') {
+                            if (oSnap.key !== lastTaskID) { triggerAlert(); taskCard.classList.add('new-task-highlight'); lastTaskID = oSnap.key; }
+                            foundTask = true;
+                            taskDetails.innerHTML += `<div style="border-bottom:1px solid #eee; padding-bottom:10px; margin-bottom:10px;"><p><strong>Customer:</strong> ${o.customer}</p><p><strong>Phone:</strong> ${o.phone}</p><p><strong>Address:</strong> ${o.address}</p><p><strong>Items:</strong> ${o.items}</p><p><strong>Total Due:</strong> ${o.total}</p></div>`;
+                            ackBtn.style.display = o.driverReceived ? "none" : "block";
+                            ackBtn.onclick = () => { database.ref('orders/' + oSnap.key).update({ driverReceived: true }); alert("Admin notified."); };
+                            document.getElementById('map-link-btn').onclick = () => { window.open("https://www.google.com/maps/search/" + encodeURIComponent(o.address + " " + o.area), '_blank'); };
+                            document.getElementById('cust-whatsapp-btn').onclick = () => { let cp = o.phone; if(cp.startsWith('0')) cp = '27' + cp.substring(1); window.open(`https://wa.me/${cp}?text=Hi, I am your driver.`, '_blank'); };
+                        }
+                    });
+                }
+                if(foundTask){ taskCard.style.display = 'block'; noTask.style.display = 'none'; } 
+                else { taskCard.style.display = 'none'; noTask.style.display = 'block'; taskCard.classList.remove('new-task-highlight'); lastTaskID = null; }
+            });
+        });
+    }
+
+    function sendOrder() {
+        const o = collectData();
+        if(!o.customer || !o.area || cart.length === 0) { alert("Fill details."); return; }
+        const newRef = database.ref('orders').push();
+        newRef.set({...o, status: 'pending', timestamp: Date.now()});
+        localStorage.setItem('myOrderID', newRef.key);
+        document.getElementById('tab-track-btn').style.display = 'block';
+        window.open(`https://wa.me/27632010938?text=Order: ${o.items}`, '_blank');
+        showPage('tracking'); cart = []; updateTotal();
+    }
+
+    function orderViaApp() {
+        const o = collectData();
+        if(!o.customer || !o.area || cart.length === 0) { alert("Fill details."); return; }
+        const newRef = database.ref('orders').push();
+        newRef.set({...o, status: 'pending', timestamp: Date.now()});
+        localStorage.setItem('myOrderID', newRef.key);
+        document.getElementById('tab-track-btn').style.display = 'block';
+        showPage('tracking'); cart = []; updateTotal();
+    }
+
+    function collectData() { return { customer: document.getElementById('custName').value, phone: document.getElementById('custPhone').value, address: document.getElementById('custAddress').value, area: document.getElementById('village').value, items: cart.map(i => i.name).join(", "), total: document.getElementById('cart-total').innerText, payment: document.getElementById('payMethod').value }; }
+
+    function updateTrackingUI() {
+        const orderId = localStorage.getItem('myOrderID');
+        if(!orderId) return;
+        database.ref('orders/' + orderId).on('value', (snapshot) => {
+            if(snapshot.exists()) {
+                const d = snapshot.val();
+                document.getElementById('order-items-summary').innerHTML = `<strong>Items:</strong> ${d.items}`;
+                if(d.status === 'pending') { document.getElementById('progress-line').style.width = "30%"; document.getElementById('status-text').innerHTML = "Status: Waiting..."; }
+                else if(d.status === 'dispatched') { document.getElementById('progress-line').style.width = "90%"; document.getElementById('status-text').innerHTML = "Status: En Route!"; document.getElementById('driver-info').style.display = 'block'; document.getElementById('assigned-driver-name').innerText = d.dName; }
+            }
+        });
+    }
+
+    function finishOrder() {
+        const id = localStorage.getItem('myOrderID');
+        database.ref('orders/' + id).once('value', (snap) => {
+            if(snap.exists() && snap.val().dPhone) database.ref('drivers/' + snap.val().dPhone).update({ currentStatus: 'available' });
+            database.ref('orders/' + id).remove();
+            localStorage.removeItem('myOrderID');
+            document.getElementById('tracking-content').style.display = 'none';
+            document.getElementById('order-complete-view').style.display = 'block';
+        });
+    }
+
+    function returnToMenu() { document.getElementById('tracking-content').style.display = 'block'; document.getElementById('order-complete-view').style.display = 'none'; showPage('shop'); }
+    if(localStorage.getItem('myOrderID')) document.getElementById('tab-track-btn').style.display = 'block';
+</script>
+</body>
+</html>
